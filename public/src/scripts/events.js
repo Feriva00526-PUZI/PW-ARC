@@ -359,11 +359,11 @@ btnEdit.addEventListener("click", () => {
 });
 
 function configurarInputsAyuda() {
-    
+
     // Función auxiliar que crea un "wrapper" (envoltorio) alrededor del input
     const addTooltipWrapper = (element, text) => {
         if (!element) return;
-        
+
         // 1. Evitamos volver a envolver si ya lo hicimos
         if (element.parentElement.classList.contains('tooltip-container')) {
             element.parentElement.setAttribute('data-tooltip', text);
@@ -374,17 +374,17 @@ function configurarInputsAyuda() {
         const wrapper = document.createElement('div');
         wrapper.className = 'tooltip-container';
         wrapper.setAttribute('data-tooltip', text);
-        
+
         // 3. Insertamos el contenedor antes del input
         element.parentNode.insertBefore(wrapper, element);
-        
+
         // 4. Movemos el input ADENTRO del contenedor
         wrapper.appendChild(element);
-        
+
         // 5. Limpieza visual
         element.removeAttribute("title");
         // Aseguramos que el input ocupe el 100% de su nuevo contenedor
-        element.style.width = "100%"; 
+        element.style.width = "100%";
     };
 
     // --- CONFIGURACIÓN DE LOS MENSAJES ---
@@ -392,18 +392,18 @@ function configurarInputsAyuda() {
     // 1. Nombre del Evento
     nameInput.placeholder = "Ej: Concierto de Rock en la Plaza";
     addTooltipWrapper(nameInput, "El nombre debe ser corto y llamativo para atraer atención.");
-    
+
     // 2. Descripción
     descInput.placeholder = "Describe los detalles, artistas invitados...";
     addTooltipWrapper(descInput, "Incluye detalles clave: Artistas, reglas de acceso, etc.");
-    
+
     // 3. Precio
     priceInput.placeholder = "0 - 3000";
     priceInput.min = "0";
     priceInput.max = "3000";
     addTooltipWrapper(priceInput, "Costo en MXN. Escribe 0 si es entrada libre.");
 
-    
+
 }
 
 // Función para el Overlay de la imagen (Hover)
@@ -414,7 +414,7 @@ function configurarOverlayImagen() {
     // Crear wrapper
     const wrapper = document.createElement('div');
     wrapper.className = 'img-wrapper-event';
-    
+
     // Insertar wrapper antes de la imagen y mover imagen adentro
     img.parentNode.insertBefore(wrapper, img);
     wrapper.appendChild(img);
@@ -423,14 +423,14 @@ function configurarOverlayImagen() {
     const overlay = document.createElement('div');
     overlay.className = 'img-hover-overlay';
     overlay.innerText = "(De click para seleccionar la imagen)";
-    
+
     // Insertar overlay
     wrapper.appendChild(overlay);
 
     // Al hacer click en el wrapper, disparar click en la imagen
     wrapper.addEventListener('click', (e) => {
         // Evitamos bucle si el click fue directamente en la imagen
-        if(e.target !== img) img.click();
+        if (e.target !== img) img.click();
     });
 }
 
@@ -449,8 +449,8 @@ function eliminarTooltips() {
 
             // 4. Limpiamos el estilo inline que añadimos (width: 100%)
             // para que recupere su tamaño definido por CSS original
-            input.style.width = ''; 
-            
+            input.style.width = '';
+
             // Opcional: Si quieres restaurar el 'title' original (aunque suele ser redundante)
             // input.title = wrapper.getAttribute('data-tooltip'); 
         }
@@ -463,16 +463,16 @@ function eliminarTooltips() {
 function eliminarOverlayImagen() {
     // 1. Buscamos el wrapper de la imagen
     const wrapper = document.querySelector('.img-wrapper-event');
-    
+
     if (wrapper) {
         // 2. Buscamos la imagen original dentro
         const img = wrapper.querySelector('img');
-        
+
         if (img) {
             // 3. Sacamos la imagen del wrapper
             wrapper.parentNode.insertBefore(img, wrapper);
         }
-        
+
         // 4. Eliminamos el wrapper (esto elimina también el div .img-hover-overlay)
         wrapper.remove();
     }
@@ -614,7 +614,7 @@ btnSave.addEventListener("click", async () => {
 
 btnDelete.addEventListener("click", async () => {
     try {
-    
+
         const confirmar = await showConfirm('Eliminar', '¿Realmente deseas eliminar este evento? No se puede deshacer.');
         if (!confirmar) return;
 
@@ -627,7 +627,7 @@ btnDelete.addEventListener("click", async () => {
             method: "POST",
             body: formData
         });
-                console.log(await res.text());
+        console.log(await res.text());
 
         const json = await res.json();
         console.log(json);
